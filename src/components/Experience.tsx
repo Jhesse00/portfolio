@@ -33,7 +33,7 @@ export function Experience() {
             </ScrollReveal>
             <ScrollReveal delay={.08}>
               <SpotlightCard as="article" aria-labelledby="education-albany" className="card-sheen flex flex-col gap-4 rounded-xl border border-border/80 bg-card/65 p-6 shadow-sm transition-all hover:border-primary/35 hover:shadow-[0_20px_60px_-25px_hsl(var(--primary)/0.22)] sm:flex-row sm:items-start sm:justify-between sm:p-8">
-                <div className="flex gap-4"><OrganizationMark organization="albany" className="mt-0.5 h-11 w-11" /><div><h3 id="education-albany" className="text-xl font-medium text-foreground">University at Albany, SUNY</h3><p className="mt-2 text-muted-foreground">Cybersecurity Studies</p><p className="mt-2 text-sm text-muted-foreground">GPA 3.87/4.00</p></div></div>
+                <div className="flex gap-4"><OrganizationMark organization="albany" className="mt-0.5 h-11 w-11" /><div><h3 id="education-albany" className="text-xl font-medium text-foreground">University at Albany, SUNY</h3><p className="mt-2 text-muted-foreground">B.S in Cybersecurity</p><p className="mt-2 text-sm text-muted-foreground">GPA 3.87/4.00</p></div></div>
                 <span className="card-sheen shrink-0 rounded-full border border-border bg-background/50 px-3 py-1.5 text-xs text-muted-foreground">2024–2026</span>
               </SpotlightCard>
             </ScrollReveal>

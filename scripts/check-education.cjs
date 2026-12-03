@@ -30,10 +30,10 @@ for (const fact of ['New York University', 'B.S. in Information Systems and Tech
   assert.ok(cards[0].includes(fact), `NYU missing: ${fact}`);
 }
 assert.deepEqual(cards[0].match(/\b20\d{2}\b/g), ['2028'], 'NYU must not invent a starting date');
-for (const fact of ['University at Albany, SUNY', 'Cybersecurity Studies', '2024–2026', 'GPA 3.87/4.00']) {
+for (const fact of ['University at Albany, SUNY', 'B.S in Cybersecurity', '2024–2026', 'GPA 3.87/4.00']) {
   assert.ok(cards[1].includes(fact), `Albany missing: ${fact}`);
 }
-assert.doesNotMatch(cards[1], /degree|B\.S\.|bachelor|master/i, 'Albany studies must not claim a degree');
+assert.ok(!cards[1].includes('Cybersecurity Studies'), 'Albany must use user-corrected degree label');
 assert.match(education, /src="\/assets\/logos\/albany.png"[^>]*alt="University at Albany, SUNY logo"/, 'Albany education card must show school logo');
 assert.match(render(loaded.exports.About), /src="\/assets\/logos\/albany.png"/, 'Experience & education row must include Albany logo');
 const employment = text(experience.slice(0, experience.indexOf('id="education"')));
