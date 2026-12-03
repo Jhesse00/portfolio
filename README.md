@@ -24,6 +24,7 @@ No additional test dependencies required:
 node scripts/check-projects.cjs
 node scripts/check-education.cjs
 node scripts/check-telemetry.cjs
+node scripts/check-timezone.cjs
 npx tsc --noEmit
 npm run build
 ```
@@ -38,6 +39,7 @@ The checks cover project links and paired evidence cards, education and Active D
 - Endpoint screenshot: [Endpoint Triage Pro](https://github.com/Jhesse00/endpoint-triage-pro/blob/main/screenshots/dashboard-empty.png). Shows the empty dashboard before its first scan, not diagnostic results.
 - Resume: `public/assets/resume.pdf` and matching `resume-preview.png`. Keep the selected PDF unchanged; regenerate its preview and update the asset version in `ResumeViewer.tsx` together.
 - Website connection widget measures a same-origin HTTP request including its response body. It is not ICMP ping or server-health monitoring and cannot report TLS version or cipher. Failed requests show Unavailable.
+- IP timezone uses a same-origin Vercel function and its `x-vercel-ip-timezone` geolocation header. This estimates the public IP location (VPN/proxy exit), not device location. No third-party lookup, IP storage, or browser-timezone fallback. Responses are private/no-store. Plain local development has no platform geolocation and shows Unavailable.
 
 ## Build and deployment
 
