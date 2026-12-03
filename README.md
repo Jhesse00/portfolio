@@ -1,67 +1,43 @@
-# Johanne Hesse's Portfolio
+# Portfolio
 
-## Features
+Source for [johannehesse.dev](https://johannehesse.dev), Johanne Hesse's personal site. Includes experience, education, project evidence, a resume viewer, and contact links. Browser-only Metadata Privacy Scanner demo lives at `/metadata-scanner`.
 
-- Responsive portfolio layout for mobile, tablet, and desktop
-- Light and dark theme support
-- Featured project cards with categories, technology tags, and GitHub links
-- Resume section with downloadable PDF support
-- Contact form powered by EmailJS
-- Framer Motion animations for smooth section transitions
+## Stack
 
-## Tech Stack
+React 18, TypeScript, Tailwind CSS, Framer Motion, Radix UI, and lucide-react. esbuild bundles the app; Express serves local development. Requires Node.js 18 or later.
 
-- React
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- Express
-- esbuild
-- EmailJS
-
-## Setup
-
-Install dependencies:
+## Local development
 
 ```bash
-npm install
-```
-
-Start the local server:
-
-```bash
+npm ci
+npm run build
 npm start
 ```
 
-Open the site at:
+Open http://localhost:4000. `npm run dev` runs the server under nodemon.
 
-```text
-http://localhost:4000
-```
+## Checks
 
-Build production assets:
+No additional test dependencies required:
 
 ```bash
+node scripts/check-projects.cjs
+node scripts/check-education.cjs
+node scripts/check-telemetry.cjs
+npx tsc --noEmit
 npm run build
 ```
 
-On Windows PowerShell, use `npm.cmd` if script execution policy blocks `npm`:
+The checks cover project links and paired evidence cards, education and Active Directory lab qualifiers, and telemetry success/failure/timeout/abort/retry behavior. Browser layout and interactions still need manual verification.
 
-```powershell
-npm.cmd install
-npm.cmd run build
-```
+## Content and assets
 
-## Project Structure
+- Project content: `src/data/projects.ts`.
+- AWS chart: [AWS Cloud Threat Detection Lab](https://github.com/Jhesse00/AWS-Cloud-Threat-Detection-Lab/blob/main/visualizations/top_ssh_source_ips.png). Findings can be recomputed with that repository's `python analyze.py --json`.
+- Endpoint screenshot: [Endpoint Triage Pro](https://github.com/Jhesse00/endpoint-triage-pro/blob/main/screenshots/dashboard-empty.png). Shows the empty dashboard before its first scan, not diagnostic results.
+- Resume: `public/assets/resume.pdf` and matching `resume-preview.png`. Keep the selected PDF unchanged; regenerate its preview and update the asset version in `ResumeViewer.tsx` together.
+- Website connection widget measures a same-origin HTTP request including its response body. It is not ICMP ping or server-health monitoring and cannot report TLS version or cipher. Failed requests show Unavailable.
 
-```text
-src/components/          Reusable page sections and UI components
-src/components/projects/ Project-specific display components
-src/data/                Portfolio content data
-src/lib/                 Shared utilities
-public/                  Static assets and built output
-scripts/                 Build scripts
-```
+## Build and deployment
 
-## Screenshots
-
+Vercel serves `public/` using `@vercel/static-build` from `vercel.json`. `npm run build` writes tracked `public/main.js`, `public/main.js.map`, and `public/styles.css`; commit regenerated output with source changes. Update bundle/style query versions in `public/index.html` to avoid stale browser assets.

@@ -4,7 +4,7 @@ import { SpotlightCard } from "@/components/SpotlightCard";
 
 const skillGroups = [
   { name: "Operating systems", skills: ["Windows 11", "macOS", "Linux"] },
-  { name: "IT support", skills: ["Remote support", "Ticketing", "Active Directory", "Microsoft 365"] },
+  { name: "IT support", skills: ["Remote support", "Ticketing", "Active Directory (lab)", "Microsoft 365"] },
   { name: "Networking", skills: ["TCP/IP", "DNS", "NAT", "VPN", "Wireshark", "pfSense"] },
   { name: "Systems", skills: ["Proxmox", "Docker", "Virtual machines", "Pi-hole"] },
   { name: "Scripting", skills: ["PowerShell", "Python", "Java"] },
@@ -19,7 +19,7 @@ export function About() {
           <ScrollReveal className="space-y-5">
             <p className="section-kicker">Overview</p>
             <p className="text-xl leading-relaxed text-foreground/95 sm:text-2xl">I work at the intersection of people, systems, and security.</p>
-            <p className="max-w-xl text-base leading-7 text-muted-foreground">I’m an Information Systems and Technology student at NYU with hands-on experience in Windows and Linux support, networking, virtualization, Active Directory, Microsoft 365, and PowerShell. I care about clear communication, repeatable troubleshooting, and building systems people can rely on.</p>
+            <p className="max-w-xl text-base leading-7 text-muted-foreground">I’m an Information Systems and Technology student at NYU with hands-on experience in Windows and Linux support, networking, virtualization, Microsoft 365, and PowerShell, plus lab experience with Active Directory. I care about clear communication, repeatable troubleshooting, and building systems people can rely on.</p>
             <div className="flex items-center gap-3 border-t border-border pt-6"><span className="mr-2 text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground/70">Experience &amp; education</span><OrganizationMark organization="autozone" /><OrganizationMark organization="uhaul" /><OrganizationMark organization="nyu" /></div>
           </ScrollReveal>
           <ScrollReveal className="space-y-5" delay={.08}>
