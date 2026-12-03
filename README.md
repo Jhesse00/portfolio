@@ -33,6 +33,7 @@ The checks cover project links and paired evidence cards, education and Active D
 ## Content and assets
 
 - Project content: `src/data/projects.ts`.
+- Albany Minerva mark: [official University at Albany asset](https://www.albany.edu/sites/default/files/minerva-mark.png).
 - AWS chart: [AWS Cloud Threat Detection Lab](https://github.com/Jhesse00/AWS-Cloud-Threat-Detection-Lab/blob/main/visualizations/top_ssh_source_ips.png). Findings can be recomputed with that repository's `python analyze.py --json`.
 - Endpoint screenshot: [Endpoint Triage Pro](https://github.com/Jhesse00/endpoint-triage-pro/blob/main/screenshots/dashboard-empty.png). Shows the empty dashboard before its first scan, not diagnostic results.
 - Resume: `public/assets/resume.pdf` and matching `resume-preview.png`. Keep the selected PDF unchanged; regenerate its preview and update the asset version in `ResumeViewer.tsx` together.

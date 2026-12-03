@@ -24,13 +24,14 @@ for (const project of projects) {
   if (project.githubLink) assert.match(project.githubLink, /^https:\/\/github\.com\/Jhesse00\/[^/#]+$/);
 }
 for (const project of [aws, endpoint]) {
-  assert.ok(project.previewImage && project.previewAlt && project.previewCaption, 'Evidence image needs alt text and honest caption');
+  assert.ok(project.previewImage && project.previewAlt, 'Evidence image needs descriptive alt text');
   assert.ok(fs.existsSync(path.join(root, 'public', project.previewImage)));
 }
 const html = renderToStaticMarkup(React.createElement(Projects));
 assert.ok(html.includes('1,278') && html.includes('44') && html.includes('61.5%'));
 assert.ok(html.includes(aws.previewImage) && html.includes(endpoint.previewImage));
 assert.ok(html.includes('Case study'));
+assert.doesNotMatch(html, /<figcaption|Open image for full.size|Repository screenshot:/, 'Project photos must have no visible captions');
 assert.ok(!html.includes('md:col-span-2'), 'Featured projects must sit beside each other on desktop');
 assert.ok(!html.includes('Help Desk Support &amp; Ticketing Lab'));
 console.log('Project checks passed: direct links, paired features, evidence images, verified findings.');

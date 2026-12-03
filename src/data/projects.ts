@@ -13,7 +13,7 @@ export interface Project {
   featured?: boolean;
   previewImage?: string;
   previewAlt?: string;
-  previewCaption?: string;
+
 }
 
 export const projects: Project[] = [
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     caseStudyLink: "https://github.com/Jhesse00/AWS-Cloud-Threat-Detection-Lab/blob/main/reports/final-report.md",
     previewImage: "/assets/projects/aws-ssh-sources.png",
     previewAlt: "Lab chart ranking observed source IPs by SSH event count; one source dominates.",
-    previewCaption: "Evidence from the lab investigation: SSH events by source IP. Open image for full-size chart.",
+
   },
   {
     title: "PowerShell Endpoint Triage Utility",
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     caseStudyLink: "https://github.com/Jhesse00/endpoint-triage-pro#endpoint-triage-pro",
     previewImage: "/assets/projects/endpoint-dashboard.png",
     previewAlt: "Endpoint Triage Pro dashboard before its first scan, showing no saved reports.",
-    previewCaption: "Repository screenshot: empty dashboard before the first scan, not diagnostic results. Open image for full size.",
+
   },
   {
     title: "Metadata Privacy Scanner",
