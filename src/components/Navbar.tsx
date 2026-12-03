@@ -18,25 +18,38 @@ export function Navbar() {
   const [tzFull, setTzFull] = useState("");
 
   useEffect(() => {
-    const updateClock = () => {
+    let stopped = false;
+    let interval: ReturnType<typeof setInterval> | undefined;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    void (async () => {
       try {
-        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-        const now = new Date();
-        const parts = new Intl.DateTimeFormat("en-US", { timeZoneName: "short", timeZone: tz }).formatToParts(now);
-        const shortTz = parts.find((p) => p.type === "timeZoneName")?.value || tz;
-        const formattedTime = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: tz });
-        setTime(formattedTime);
-        setTzShort(shortTz);
+        const response = await fetch("/api/timezone", { cache: "no-store", signal: controller.signal });
+        if (!response.ok) throw new Error("Timezone lookup failed");
+        const data: unknown = await response.json();
+        const tz = data && typeof data === "object" && "timezone" in data ? data.timezone : null;
+        if (typeof tz !== "string" || !tz || tz.length >= 100) throw new Error("Timezone unavailable");
+        const clock = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: tz });
+        const zone = new Intl.DateTimeFormat("en-US", { timeZoneName: "short", timeZone: tz });
+        if (stopped) return;
+        const updateClock = () => {
+          const now = new Date();
+          setTime(clock.format(now));
+          setTzShort(zone.formatToParts(now).find(p => p.type === "timeZoneName")?.value || tz);
+        };
         setTzFull(tz.replace(/_/g, " "));
+        updateClock();
+        interval = setInterval(updateClock, 1000);
       } catch {
-        const now = new Date();
-        setTime(now.toLocaleTimeString());
-      }
+        if (!stopped) setTime("Unavailable");
+      } finally { clearTimeout(timeout); }
+    })();
+    return () => {
+      stopped = true;
+      clearTimeout(timeout);
+      clearInterval(interval);
+      controller.abort();
     };
-
-    updateClock();
-    const interval = setInterval(updateClock, 1000);
-    return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
@@ -85,8 +98,8 @@ export function Navbar() {
                 transition={{ duration: 0.2 }}
                 onClick={() => navigate("#home")}
                 className="group flex select-none items-center gap-2 rounded-md py-1 text-left text-xs font-medium tracking-wider text-muted-foreground transition-colors hover:text-foreground"
-                title={tzFull ? `Your local time • ${tzFull}` : "Local time"}
-                aria-label={tzFull ? `Local time: ${time} ${tzShort} (${tzFull})` : "Local clock"}
+                title={tzFull ? `Estimated IP local time • ${tzFull}` : "IP time unavailable"}
+                aria-label={tzFull ? `Estimated IP time: ${time} ${tzShort} (${tzFull})` : "IP clock unavailable"}
               >
                 <Clock className="h-3.5 w-3.5 text-primary/75 transition-colors group-hover:text-primary" />
                 <span className="font-mono text-[13px] tabular-nums text-foreground/90">{time || "—:—:—"}</span>

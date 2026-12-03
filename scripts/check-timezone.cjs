@@ -7,6 +7,10 @@ const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'src/components/TelemetryBar.tsx'), 'utf8');
 assert.ok(!source.includes('resolvedOptions().timeZone'), 'IP timezone must not come from browser settings');
 assert.ok(source.includes('IP timezone (estimated)'), 'Timezone label must identify IP estimate');
+const navbar = fs.readFileSync(path.join(root, 'src/components/Navbar.tsx'), 'utf8');
+assert.ok(!navbar.includes('resolvedOptions().timeZone'), 'Header clock must use IP timezone too');
+assert.ok(navbar.includes('/api/timezone'), 'Header must read same-origin IP timezone');
+assert.ok(!navbar.includes('setTime(now.toLocaleTimeString());'), 'Clock failure must not fall back to browser timezone');
 const handler = require('../api/timezone');
 function request(headers = {}, method = 'GET') {
   const result = { headers: {}, statusCode: 200 };
