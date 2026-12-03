@@ -80,6 +80,7 @@ async function main() {
   const React = require('react');
   const { renderToStaticMarkup } = require('react-dom/server');
   const { TelemetryBar } = load(path.join(root, 'src/components/TelemetryBar.tsx'));
+  assert.doesNotMatch(require('node:fs').readFileSync(path.join(root, 'src/components/TelemetryBar.tsx'), 'utf8'), /Duration is HTTP request time|TLS version\/cipher are unavailable|Checks time out after/, 'Connection details must omit explanatory paragraph');
   const markup = renderToStaticMarkup(React.createElement(TelemetryBar));
   assert.match(markup, /Website connection/, 'widget must identify website connection, not system health');
   assert.doesNotMatch(markup, /Systems Nominal|Operational|TLS 1\.3|AES-256|HTTP\/2|System Telemetry/);

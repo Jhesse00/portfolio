@@ -43,7 +43,7 @@ export function ProjectPreview({ project }: { project: Project }) {
       <a href={project.previewImage} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size evidence for ${project.title}`} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
         <img src={project.previewImage} alt={project.previewAlt} loading="lazy" className="aspect-[16/10] w-full bg-white object-contain" />
       </a>
-      <figcaption className="min-h-16 px-3 py-2 text-xs leading-5 text-muted-foreground">{project.previewCaption}</figcaption>
+
     </figure>
   );
   return <div className="h-40 overflow-hidden rounded-xl border border-border/80 bg-muted/50">{project.category === "Security tool" ? <ScannerPreview /> : <NetworkPreview />}</div>;

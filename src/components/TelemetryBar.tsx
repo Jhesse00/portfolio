@@ -88,9 +88,7 @@ export function TelemetryBar() {
               <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Browser connection estimate</dt><dd>{connectionType}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Browser timezone</dt><dd className="break-all text-right">{userTz}</dd></div>
             </dl>
-            <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
-              Duration is HTTP request time including the response body, not ICMP/network ping or server health. TLS version/cipher are unavailable to page JavaScript. Checks time out after 5 seconds and repeat every 20 seconds.
-            </p>
+
             <button
               type="button"
               onClick={() => { setIsChecking(true); setResult(null); setRefresh(value => value + 1); }}

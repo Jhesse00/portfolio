@@ -20,7 +20,7 @@ export function About() {
             <p className="section-kicker">Overview</p>
             <p className="text-xl leading-relaxed text-foreground/95 sm:text-2xl">I work at the intersection of people, systems, and security.</p>
             <p className="max-w-xl text-base leading-7 text-muted-foreground">I’m an Information Systems and Technology student at NYU with hands-on experience in Windows and Linux support, networking, virtualization, Microsoft 365, and PowerShell, plus lab experience with Active Directory. I care about clear communication, repeatable troubleshooting, and building systems people can rely on.</p>
-            <div className="flex items-center gap-3 border-t border-border pt-6"><span className="mr-2 text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground/70">Experience &amp; education</span><OrganizationMark organization="autozone" /><OrganizationMark organization="uhaul" /><OrganizationMark organization="nyu" /></div>
+            <div className="flex flex-wrap items-center gap-3 border-t border-border pt-6"><span className="mr-2 basis-full text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground/70 sm:basis-auto">Experience &amp; education</span><OrganizationMark organization="autozone" /><OrganizationMark organization="uhaul" /><OrganizationMark organization="nyu" /><OrganizationMark organization="albany" /></div>
           </ScrollReveal>
           <ScrollReveal className="space-y-5" delay={.08}>
             <p className="section-kicker">Skills</p>

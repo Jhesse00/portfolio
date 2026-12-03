@@ -34,7 +34,8 @@ for (const fact of ['University at Albany, SUNY', 'Cybersecurity Studies', '2024
   assert.ok(cards[1].includes(fact), `Albany missing: ${fact}`);
 }
 assert.doesNotMatch(cards[1], /degree|B\.S\.|bachelor|master/i, 'Albany studies must not claim a degree');
-assert.doesNotMatch(education, /albany[^>]*logo|logo[^>]*albany/i, 'Albany entry must stay text-only');
+assert.match(education, /src="\/assets\/logos\/albany.png"[^>]*alt="University at Albany, SUNY logo"/, 'Albany education card must show school logo');
+assert.match(render(loaded.exports.About), /src="\/assets\/logos\/albany.png"/, 'Experience & education row must include Albany logo');
 const employment = text(experience.slice(0, experience.indexOf('id="education"')));
 for (const detail of [
   'Commercial Driver', 'AutoZone', 'Aug 2025 — Jun 2026',

@@ -1,4 +1,4 @@
-export type OrganizationId = "autozone" | "uhaul" | "nyu";
+export type OrganizationId = "autozone" | "uhaul" | "nyu" | "albany";
 
 export interface Organization {
   name: string;
@@ -19,6 +19,12 @@ export const organizations: Record<OrganizationId, Organization> = {
     logo: "/assets/logos/uhaul.svg",
     tileClassName: "bg-white",
     imageClassName: "h-5 w-8",
+  },
+  albany: {
+    name: "University at Albany, SUNY",
+    logo: "/assets/logos/albany.png",
+    tileClassName: "bg-white",
+    imageClassName: "h-8 w-8",
   },
   nyu: {
     name: "New York University",
