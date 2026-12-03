@@ -112,7 +112,7 @@ async function main() {
     },
   });
   lifecycle.TelemetryBar();
-  const stop = effects[1]();
+  const stop = effects[2]();
   interval();
   assert.equal(fetches, 1, 'interval must not overlap pending request');
   stop();
@@ -124,7 +124,7 @@ async function main() {
   interval();
   assert.equal(fetches, 1, 'stopped interval cannot start request');
 
-  const stopRetry = effects[1]();
+  const stopRetry = effects[2]();
   assert.equal(fetches, 2, 'refresh effect must start fresh request');
   resolveFetch(new Response('ok'));
   await new Promise(resolve => setImmediate(resolve));

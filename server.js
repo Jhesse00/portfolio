@@ -29,6 +29,9 @@ app.get('/api/ping', (req, res) => {
   res.json({ status: 'ok', timestamp: Date.now() });
 });
 
+// Local requests lack Vercel geolocation and correctly return unavailable.
+app.get('/api/timezone', require('./api/timezone'));
+
 // Fallback to index.html for client-side routing
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));

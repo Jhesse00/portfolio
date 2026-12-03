@@ -9,19 +9,42 @@ export function TelemetryBar() {
   const [refresh, setRefresh] = useState(0);
   const [scheme, setScheme] = useState("Unknown");
   const [connectionType, setConnectionType] = useState("Not reported");
-  const [userTz, setUserTz] = useState("Unknown");
+  const [userTz, setUserTz] = useState("Checking…");
 
   useEffect(() => {
     const protocol = window.location.protocol;
     setScheme(protocol === "https:" ? "HTTPS" : protocol === "http:" ? "HTTP" : "Unknown");
     const connection = (navigator as Navigator & { connection?: { effectiveType?: string } }).connection;
     setConnectionType(connection?.effectiveType || "Not reported");
-    try {
-      setUserTz(Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown");
-    } catch {
-      // Browser timezone is optional; never infer location.
-    }
+
   }, []);
+
+  useEffect(() => {
+    let stopped = false;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    setUserTz("Checking…");
+    void (async () => {
+      let timezone = "Unavailable";
+      try {
+        const response = await fetch("/api/timezone", { cache: "no-store", signal: controller.signal });
+        if (!response.ok) throw new Error("Timezone lookup failed");
+        const data: unknown = await response.json();
+        const value = data && typeof data === "object" && "timezone" in data ? data.timezone : null;
+        if (typeof value === "string" && value.length > 0 && value.length < 100) {
+          new Intl.DateTimeFormat("en-US", { timeZone: value });
+          timezone = value;
+        }
+      } catch { /* Never substitute browser timezone for an IP lookup failure. */ }
+      finally { clearTimeout(timeout); }
+      if (!stopped) setUserTz(timezone);
+    })();
+    return () => {
+      stopped = true;
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [refresh]);
 
   useEffect(() => {
     let stopped = false;
@@ -86,7 +109,7 @@ export function TelemetryBar() {
               <div className="flex justify-between gap-3"><dt className="text-muted-foreground">HTTP request time</dt><dd className="font-mono tabular-nums">{duration}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-muted-foreground">URL scheme</dt><dd>{scheme}</dd></div>
               <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Browser connection estimate</dt><dd>{connectionType}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Browser timezone</dt><dd className="break-all text-right">{userTz}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-muted-foreground">IP timezone (estimated)</dt><dd className="break-all text-right">{userTz}</dd></div>
             </dl>
 
             <button
