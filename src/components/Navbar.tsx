@@ -41,7 +41,7 @@ export function Navbar() {
         updateClock();
         interval = setInterval(updateClock, 1000);
       } catch {
-        if (!stopped) setTime("Unavailable");
+        if (!stopped) setTime("");
       } finally { clearTimeout(timeout); }
     })();
     return () => {
@@ -89,7 +89,7 @@ export function Navbar() {
               >
                 Johanne Hesse
               </motion.button>
-            ) : (
+            ) : time && tzFull ? (
               <motion.button
                 key="clock"
                 initial={{ opacity: 0, y: 4 }}
@@ -98,14 +98,14 @@ export function Navbar() {
                 transition={{ duration: 0.2 }}
                 onClick={() => navigate("#home")}
                 className="group flex select-none items-center gap-2 rounded-md py-1 text-left text-xs font-medium tracking-wider text-muted-foreground transition-colors hover:text-foreground"
-                title={tzFull ? `Estimated IP local time • ${tzFull}` : "IP time unavailable"}
-                aria-label={tzFull ? `Estimated IP time: ${time} ${tzShort} (${tzFull})` : "IP clock unavailable"}
+                title={`Estimated IP local time • ${tzFull}`}
+                aria-label={`Estimated IP time: ${time} ${tzShort} (${tzFull})`}
               >
                 <Clock className="h-3.5 w-3.5 text-primary/75 transition-colors group-hover:text-primary" />
-                <span className="font-mono text-[13px] tabular-nums text-foreground/90">{time || "—:—:—"}</span>
+                <span className="font-mono text-[13px] tabular-nums text-foreground/90">{time}</span>
                 {tzShort && <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">{tzShort}</span>}
               </motion.button>
-            )}
+            ) : null}
           </AnimatePresence>
         </div>
 
